@@ -1,0 +1,34 @@
+{
+  "name": "@zuiio/tooling",
+  "version": "0.1.0",
+  "description": "Shared dev CLI scripts and base oxlint, oxfmt, and tsconfig presets for Zuiio projects",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/themuuln/zuiio-tooling.git"
+  },
+  "files": ["bin", "configs", "README.md"],
+  "bin": {
+    "zuiio-heavy-lock": "./bin/heavy-lock.mjs",
+    "zuiio-test-lock": "./bin/with-test-lock.mjs",
+    "zuiio-tailscale": "./bin/with-tailscale.sh",
+    "zuiio-oxlint-changed": "./bin/oxlint-changed.mjs",
+    "zuiio-install-hooks": "./bin/install-git-hooks.mjs"
+  },
+  "exports": {
+    "./heavy-lock": {
+      "types": "./bin/heavy-lock.d.mts",
+      "default": "./bin/heavy-lock.mjs"
+    },
+    "./oxlint/base.json": "./configs/oxlint/base.json",
+    "./oxfmt/base.json": "./configs/oxfmt/base.json",
+    "./tsconfig/base.json": "./configs/tsconfig/base.json",
+    "./tsconfig/nextjs.json": "./configs/tsconfig/nextjs.json",
+    "./tsconfig/worker.json": "./configs/tsconfig/worker.json",
+    "./tsconfig/expo.json": "./configs/tsconfig/expo.json"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
