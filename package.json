@@ -14,7 +14,8 @@
     "zuiio-test-lock": "./bin/with-test-lock.mjs",
     "zuiio-tailscale": "./bin/with-tailscale.sh",
     "zuiio-oxlint-changed": "./bin/oxlint-changed.mjs",
-    "zuiio-install-hooks": "./bin/install-git-hooks.mjs"
+    "zuiio-install-hooks": "./bin/install-git-hooks.mjs",
+    "zuiio-errors": "./bin/errors.mjs"
   },
   "exports": {
     "./heavy-lock": {
