@@ -5,12 +5,14 @@
  *
  * Exit codes: 0 consistent, 1 mismatches, 2 the page could not be checked.
  */
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { measureControlRows } from "./control-sizes.mjs";
 
-const USAGE = `Usage: zuiio-check-sizes [options] <url-or-path...>
+const USAGE = `Usage: zuiio-check-sizes [options] <url, path or .html file...>
 
   --base <url>           origin for paths such as /settings
   --within <selector>    check only this part of each page
@@ -18,7 +20,7 @@ const USAGE = `Usage: zuiio-check-sizes [options] <url-or-path...>
   --tolerance <px>       allowed difference (default 1)
   --help
 
-Needs a running app, Google Chrome (or CHROME_PATH) and playwright-core,
+Needs a running app (or an .html file), Google Chrome (or CHROME_PATH) and playwright-core,
 playwright or @playwright/test in the project.
 Allow a deliberate difference with data-size-ok="reason" on the control or row.`;
 
@@ -76,7 +78,7 @@ async function check(chromium, url, { name, ...device }, { storageState, ...opti
   try {
     const page = await browser.newPage({ ...device, reducedMotion: "reduce", storageState });
     const response = await page.goto(url, { waitUntil: "load" });
-    if (response && !response.ok()) throw new Error(`HTTP ${response.status()}`);
+    if (response && !url.startsWith("file:") && !response.ok()) throw new Error(`HTTP ${response.status()}`);
     const pathOf = (value) => new URL(value).pathname.replace(/\/$/, "");
     const assertSamePage = () => {
       if (pathOf(page.url()) !== pathOf(url)) {
@@ -111,6 +113,7 @@ async function main() {
   const tolerance = Number(values.tolerance);
   if (!Number.isFinite(tolerance) || tolerance < 0) throw new Error("--tolerance must be a number of pixels");
   const urls = positionals.map((target) => {
+    if (/\.html?$/.test(target) && existsSync(target)) return pathToFileURL(target).href;
     if (!URL.canParse(target, values.base)) throw new Error(`${target} is not a full URL; pass --base <origin>`);
     return new URL(target, values.base).href;
   });

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -96,6 +99,20 @@ test("an exception needs a reason", async () => {
 test("--within limits the check to one region", async () => {
   assert.equal((await run("/within")).code, 1);
   assert.equal((await run("--within", "#ok", "/within")).code, 0);
+});
+
+test("an .html file is checked without a server", async () => {
+  const folder = mkdtempSync(path.join(tmpdir(), "check-sizes-"));
+  try {
+    const file = path.join(folder, "my page.html");
+    writeFileSync(file, `<!doctype html>${STYLE}${PAGES["/same"]}`);
+    const same = await run(file);
+    assert.equal(same.code, 0, same.output);
+    writeFileSync(file, `<!doctype html>${STYLE}${PAGES["/height"]}`);
+    assert.equal((await run(file)).code, 1);
+  } finally {
+    rmSync(folder, { recursive: true });
+  }
 });
 
 test("pages that cannot be checked never pass", async () => {

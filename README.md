@@ -29,6 +29,8 @@ Start the app, then pass the pages you changed:
 pnpm exec zuiio-check-sizes --base http://localhost:3000 / /settings
 ```
 
+No server? Pass the file: `zuiio-check-sizes index.html`.
+
 Each page opens at 375px and 768px with touch and at 1280px with a mouse. The check measures what is painted, so raw markup and touch-only sizes count too.
 
 | Exit code | Meaning |
