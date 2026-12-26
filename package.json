@@ -1,6 +1,6 @@
 {
   "name": "@zuiio/tooling",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared dev CLI scripts and base oxlint, oxfmt, and tsconfig presets for Zuiio projects",
   "type": "module",
   "license": "MIT",
@@ -8,16 +8,25 @@
     "type": "git",
     "url": "https://github.com/themuuln/zuiio-tooling.git"
   },
-  "files": ["bin", "configs", "README.md"],
+  "files": [
+    "bin",
+    "configs",
+    "README.md"
+  ],
   "bin": {
     "zuiio-heavy-lock": "./bin/heavy-lock.mjs",
     "zuiio-test-lock": "./bin/with-test-lock.mjs",
     "zuiio-tailscale": "./bin/with-tailscale.sh",
     "zuiio-oxlint-changed": "./bin/oxlint-changed.mjs",
     "zuiio-install-hooks": "./bin/install-git-hooks.mjs",
-    "zuiio-errors": "./bin/errors.mjs"
+    "zuiio-errors": "./bin/errors.mjs",
+    "zuiio-check-sizes": "./bin/check-sizes.mjs"
   },
   "exports": {
+    "./control-sizes": {
+      "types": "./bin/control-sizes.d.mts",
+      "default": "./bin/control-sizes.mjs"
+    },
     "./heavy-lock": {
       "types": "./bin/heavy-lock.d.mts",
       "default": "./bin/heavy-lock.mjs"
@@ -31,5 +40,11 @@
   },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test bin/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.64.1"
   }
 }
